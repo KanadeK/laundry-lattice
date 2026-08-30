@@ -16,11 +16,11 @@ The selection pass first inventoried the local workspace and prior project memor
 
 | Project | Core job | Why Laundry Lattice is different |
 | --- | --- | --- |
-| LaundryBuddy++ | Mobile wardrobe, label scanning, compatible batches, outfit advice | Laundry Lattice is a small offline exact solver driven by explicit constraints and a real washer program list; it has no account, camera, wardrobe, or AI. |
-| Wardrobe | Self-hosted clothing and outfit catalog | It catalogs garments and outfits rather than proving a minimum compatible wash partition. |
-| Libre Closet | Self-hosted wardrobe and outfit scheduling | Its washing metadata is part of wardrobe management; it does not expose an exact auditable batch optimizer. |
-| WashData | Home Assistant appliance-cycle detection and time estimation | It observes appliance telemetry after a load exists; Laundry Lattice plans the load before the machine starts. |
-| Lavo | Commercial image-to-program recommendation | It infers garment care from photos; Laundry Lattice only applies declared constraints and reports exactly why a program fits. |
+| [LaundryBuddy++](https://senior.ceng.metu.edu.tr/2025/LB%2B%2B/) | Mobile wardrobe, label scanning, compatible batches, outfit advice | Laundry Lattice is a small offline exact solver driven by explicit constraints and a real washer program list; it has no account, camera, wardrobe, or AI. |
+| [Wardrobe](https://github.com/wardrobe-hq/wardrobe) | Self-hosted clothing and outfit catalog | It catalogs garments and outfits rather than proving a minimum compatible wash partition. |
+| [Libre Closet](https://github.com/Lazztech/Libre-Closet) | Self-hosted wardrobe and outfit scheduling | Its washing metadata is part of wardrobe management; it does not expose an exact auditable batch optimizer. |
+| [WashData](https://github.com/3dg1luk43/ha_washdata) | Home Assistant appliance-cycle detection and time estimation | It observes appliance telemetry after a load exists; Laundry Lattice plans the load before the machine starts. |
+| [Lavo](https://getlavo.app/) | Commercial image-to-program recommendation | It infers garment care from photos; Laundry Lattice only applies declared constraints and reports exactly why a program fits. |
 
 ## Chosen gap
 

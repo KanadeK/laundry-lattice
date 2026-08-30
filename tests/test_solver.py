@@ -122,6 +122,20 @@ def test_solver_uses_cost_then_duration_then_id_as_stable_tie_breakers() -> None
     assert result.total_duration_min == 50
 
 
+def test_solver_accepts_twenty_garments_when_one_load_is_optimal() -> None:
+    plan = PlanInput(
+        schema_version=1,
+        programs=(program("large", capacity_g=20_000),),
+        garments=tuple(garment(f"item-{index:02}", weight_g=500) for index in range(20)),
+    )
+
+    result = solve(plan)
+
+    assert result.is_complete is True
+    assert len(result.loads) == 1
+    assert result.loads[0].total_weight_g == 10_000
+
+
 def test_solver_separates_hygiene_groups_and_high_bleed_colors() -> None:
     plan = PlanInput(
         schema_version=1,

@@ -96,8 +96,12 @@ def solve(plan: PlanInput) -> PlanResult:
     if blocked:
         return PlanResult(loads=(), blocked=blocked)
 
-    candidates_by_anchor: list[list[_Candidate]] = [[] for _ in plan.garments]
     full_mask = (1 << len(plan.garments)) - 1
+    complete_load = _candidate_for_mask(full_mask, plan)
+    if complete_load is not None:
+        return PlanResult(loads=(_planned_load(complete_load),), blocked=())
+
+    candidates_by_anchor: list[list[_Candidate]] = [[] for _ in plan.garments]
     for mask in range(1, full_mask + 1):
         candidate = _candidate_for_mask(mask, plan)
         if candidate is not None:

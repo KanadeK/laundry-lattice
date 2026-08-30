@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "programs": [
+    {
+      "id": "everyday-30",
+      "capacity_g": 7000,
+      "temperature_c": 30,
+      "action": "normal",
+      "spin_rpm": 1000,
+      "duration_min": 70,
+      "cost": 2
+    },
+    {
+      "id": "cotton-40",
+      "capacity_g": 7000,
+      "temperature_c": 40,
+      "action": "normal",
+      "spin_rpm": 1200,
+      "duration_min": 95,
+      "cost": 4
+    },
+    {
+      "id": "gentle-30",
+      "capacity_g": 4000,
+      "temperature_c": 30,
+      "action": "delicate",
+      "spin_rpm": 600,
+      "duration_min": 50,
+      "cost": 2
+    },
+    {
+      "id": "hygiene-60",
+      "capacity_g": 6000,
+      "temperature_c": 60,
+      "action": "normal",
+      "spin_rpm": 1200,
+      "duration_min": 120,
+      "cost": 6
+    }
+  ],
+  "garments": [
+    {
+      "id": "dark-jeans",
+      "weight_g": 800,
+      "machine_wash": true,
+      "min_temperature_c": 20,
+      "max_temperature_c": 40,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "dark",
+      "bleed_risk": "low",
+      "hygiene_group": "everyday"
+    },
+    {
+      "id": "dark-tee",
+      "weight_g": 250,
+      "machine_wash": true,
+      "min_temperature_c": 20,
+      "max_temperature_c": 30,
+      "max_action": "normal",
+      "max_spin_rpm": 1000,
+      "color": "dark",
+      "bleed_risk": "high",
+      "hygiene_group": "everyday"
+    },
+    {
+      "id": "white-shirt",
+      "weight_g": 300,
+      "machine_wash": true,
+      "min_temperature_c": 20,
+      "max_temperature_c": 40,
+      "max_action": "normal",
+      "max_spin_rpm": 1000,
+      "color": "white",
+      "bleed_risk": "low",
+      "hygiene_group": "everyday"
+    },
+    {
+      "id": "silk-blouse",
+      "weight_g": 200,
+      "machine_wash": true,
+      "min_temperature_c": 20,
+      "max_temperature_c": 30,
+      "max_action": "delicate",
+      "max_spin_rpm": 600,
+      "color": "light",
+      "bleed_risk": "low",
+      "hygiene_group": "everyday"
+    },
+    {
+      "id": "towels",
+      "weight_g": 2500,
+      "machine_wash": true,
+      "min_temperature_c": 40,
+      "max_temperature_c": 60,
+      "max_action": "normal",
+      "max_spin_rpm": 1400,
+      "color": "white",
+      "bleed_risk": "low",
+      "hygiene_group": "bath"
+    },
+    {
+      "id": "winter-bedding",
+      "weight_g": 3500,
+      "machine_wash": true,
+      "min_temperature_c": 40,
+      "max_temperature_c": 60,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "white",
+      "bleed_risk": "low",
+      "hygiene_group": "bath"
+    },
+    {
+      "id": "pet-blanket",
+      "weight_g": 1800,
+      "machine_wash": true,
+      "min_temperature_c": 40,
+      "max_temperature_c": 60,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "dark",
+      "bleed_risk": "low",
+      "hygiene_group": "pet"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "programs": [
+    {
+      "id": "incomplete-program",
+      "capacity_g": 6000,
+      "temperature_c": 30,
+      "action": "normal",
+      "spin_rpm": 1000,
+      "duration_min": 70
+    }
+  ],
+  "garments": [
+    {
+      "id": "shirt",
+      "weight_g": 300,
+      "machine_wash": true,
+      "min_temperature_c": 20,
+      "max_temperature_c": 40,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "dark",
+      "bleed_risk": "low",
+      "hygiene_group": "everyday"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "programs": [
+    {
+      "id": "everyday-30",
+      "capacity_g": 6000,
+      "temperature_c": 30,
+      "action": "normal",
+      "spin_rpm": 1000,
+      "duration_min": 70,
+      "cost": 2
+    }
+  ],
+  "garments": [
+    {
+      "id": "handwash-scarf",
+      "weight_g": 150,
+      "machine_wash": false,
+      "min_temperature_c": 20,
+      "max_temperature_c": 40,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "light",
+      "bleed_risk": "low",
+      "hygiene_group": "everyday"
+    },
+    {
+      "id": "sanitize-cloth",
+      "weight_g": 200,
+      "machine_wash": true,
+      "min_temperature_c": 60,
+      "max_temperature_c": 90,
+      "max_action": "normal",
+      "max_spin_rpm": 1200,
+      "color": "white",
+      "bleed_risk": "low",
+      "hygiene_group": "kitchen"
+    }
+  ]
+}

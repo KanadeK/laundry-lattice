@@ -176,6 +176,7 @@ def test_solver_returns_blockers_without_a_partial_plan() -> None:
     result = solve(plan)
 
     assert result.is_complete is False
+    assert result.garment_count == 2
     assert result.loads == ()
     assert result.blocked[0].item_id == "sanitize-cloth"
     assert result.blocked[0].reasons == ("TEMPERATURE_UNSUPPORTED",)

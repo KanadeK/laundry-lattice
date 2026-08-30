@@ -14,9 +14,11 @@ import venv
 import zipfile
 from pathlib import Path
 
+from laundry_lattice import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-VERSION = "0.1.0"
+VERSION = __version__
 
 
 def run(
@@ -85,7 +87,7 @@ def verify_examples() -> None:
 def build_artifacts() -> tuple[Path, Path]:
     if DIST.exists():
         shutil.rmtree(DIST)
-    run([sys.executable, "-m", "build", "--outdir", str(DIST)])
+    run([sys.executable, "-m", "build", "--no-isolation", "--outdir", str(DIST)])
 
     wheel = DIST / f"laundry_lattice-{VERSION}-py3-none-any.whl"
     source = DIST / f"laundry_lattice-{VERSION}.tar.gz"

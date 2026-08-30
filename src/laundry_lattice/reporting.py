@@ -12,14 +12,13 @@ ReportFormat = Literal["terminal", "json", "markdown"]
 
 
 def report_dict(result: PlanResult) -> dict[str, object]:
-    garment_count = sum(len(load.item_ids) for load in result.loads) + len(result.blocked)
     return {
         "schema_version": 1,
         "tool_version": __version__,
         "status": "COMPLETE" if result.is_complete else "BLOCKED",
         "exact": result.exact,
         "summary": {
-            "garment_count": garment_count,
+            "garment_count": result.garment_count,
             "load_count": len(result.loads),
             "total_cost": result.total_cost,
             "total_duration_min": result.total_duration_min,
@@ -69,9 +68,8 @@ def _terminal(result: PlanResult) -> str:
         lines.extend(f"- {item.item_id}: {', '.join(item.reasons)}" for item in result.blocked)
         return "\n".join(lines) + "\n"
 
-    garment_count = sum(len(load.item_ids) for load in result.loads)
     lines = [
-        f"COMPLETE | exact optimum | {len(result.loads)} loads | {garment_count} garments",
+        f"COMPLETE | exact optimum | {len(result.loads)} loads | {result.garment_count} garments",
         f"total cost={result.total_cost} | total duration={result.total_duration_min} min",
     ]
     for index, load in enumerate(result.loads, start=1):
@@ -100,13 +98,12 @@ def _markdown(result: PlanResult) -> str:
         lines.extend(f"- `{item.item_id}`: {', '.join(item.reasons)}" for item in result.blocked)
         return "\n".join(lines) + "\n"
 
-    garment_count = sum(len(load.item_ids) for load in result.loads)
     lines.extend(
         (
             "**Status: COMPLETE** — exact optimum under the declared constraints.",
             "",
             (
-                f"Loads: **{len(result.loads)}** · Garments: **{garment_count}** · "
+                f"Loads: **{len(result.loads)}** · Garments: **{result.garment_count}** · "
                 f"Cost: **{result.total_cost}** · Duration: **{result.total_duration_min} min**"
             ),
         )

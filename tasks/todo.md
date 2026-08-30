@@ -9,8 +9,8 @@
 - [x] Add real passing, blocked, and invalid examples.
 - [x] Add user, contributor, security, architecture, and failure documentation.
 - [x] Add CI, release automation, locked environment, and packaging gate.
-- [ ] Run review, full local gate, and clean installed smoke tests.
-- [ ] Commit atomic slices and leave a clean main branch.
+- [x] Run review, full local gate, and clean installed smoke tests.
+- [x] Commit atomic slices and leave a clean main branch.
 - [ ] Create public GitHub repository and push main.
 - [ ] Create annotated v0.1.0 tag and verify non-draft Release assets/checksums.
 - [ ] Verify public fresh install and contributor identity.

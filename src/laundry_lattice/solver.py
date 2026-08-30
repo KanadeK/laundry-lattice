@@ -50,6 +50,7 @@ class BlockedItem:
 class PlanResult:
     loads: tuple[PlannedLoad, ...]
     blocked: tuple[BlockedItem, ...]
+    garment_count: int
     exact: bool = True
 
     @property
@@ -94,12 +95,16 @@ def solve(plan: PlanInput) -> PlanResult:
 
     blocked = _blocked_items(plan)
     if blocked:
-        return PlanResult(loads=(), blocked=blocked)
+        return PlanResult(loads=(), blocked=blocked, garment_count=len(plan.garments))
 
     full_mask = (1 << len(plan.garments)) - 1
     complete_load = _candidate_for_mask(full_mask, plan)
     if complete_load is not None:
-        return PlanResult(loads=(_planned_load(complete_load),), blocked=())
+        return PlanResult(
+            loads=(_planned_load(complete_load),),
+            blocked=(),
+            garment_count=len(plan.garments),
+        )
 
     candidates_by_anchor: list[list[_Candidate]] = [[] for _ in plan.garments]
     for mask in range(1, full_mask + 1):
@@ -131,7 +136,7 @@ def solve(plan: PlanInput) -> PlanResult:
     if optimum is None:  # Singletons guarantee reachability after blocker detection.
         raise RuntimeError("validated garments unexpectedly have no complete partition")
     loads = tuple(_planned_load(candidate) for candidate in optimum)
-    return PlanResult(loads=loads, blocked=())
+    return PlanResult(loads=loads, blocked=(), garment_count=len(plan.garments))
 
 
 def _blocked_items(plan: PlanInput) -> tuple[BlockedItem, ...]:

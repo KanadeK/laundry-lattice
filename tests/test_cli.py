@@ -123,6 +123,23 @@ def test_blocked_plan_exits_one_and_names_reasons(
     assert captured.err == ""
 
 
+def test_blocked_json_preserves_the_total_input_count(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    value = document()
+    blocked = value["garments"][0]  # type: ignore[index]
+    blocked["min_temperature_c"] = 60
+    blocked["max_temperature_c"] = 90
+    input_path = tmp_path / "blocked.json"
+    write_document(input_path, value)
+
+    assert main(["plan", str(input_path), "--format", "json"]) == 1
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["summary"]["garment_count"] == 4
+    assert report["loads"] == []
+
+
 def test_invalid_input_exits_two_without_traceback(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

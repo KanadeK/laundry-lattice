@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "laundry-lattice"
+version = "0.1.0"
+description = "Exact, explainable laundry load planning for the washer you own"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "KanadeK" }]
+keywords = ["laundry", "optimization", "local-first", "cli", "bin-packing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = []
+
+[project.urls]
+Changelog = "https://github.com/KanadeK/laundry-lattice/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/KanadeK/laundry-lattice#readme"
+Issues = "https://github.com/KanadeK/laundry-lattice/issues"
+Repository = "https://github.com/KanadeK/laundry-lattice"
+
+[project.scripts]
+laundry-lattice = "laundry_lattice.cli:main"
+
+[dependency-groups]
+dev = [
+  "build>=1.2.2,<2",
+  "mypy>=1.17,<2",
+  "pip-audit>=2.9,<3",
+  "pytest>=8.4,<10",
+  "pytest-cov>=6.2,<8",
+  "ruff>=0.12,<0.15",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/laundry_lattice"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=laundry_lattice --cov-branch --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["laundry_lattice"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "scripts"]

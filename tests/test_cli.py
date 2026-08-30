@@ -138,6 +138,30 @@ def test_invalid_input_exits_two_without_traceback(
     assert "Traceback" not in captured.err
 
 
+@pytest.mark.parametrize(
+    ("contents", "message"),
+    [
+        (b"\xff", "error:"),
+        (b" " * 1_000_001, "error: input exceeds 1000000 bytes"),
+    ],
+    ids=("invalid-utf8", "oversized"),
+)
+def test_input_file_boundaries_exit_two(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    contents: bytes,
+    message: str,
+) -> None:
+    input_path = tmp_path / "invalid.json"
+    input_path.write_bytes(contents)
+
+    assert main(["validate", str(input_path)]) == 2
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert message in captured.err
+
+
 def test_validate_checks_structure_without_planning(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -163,6 +187,20 @@ def test_output_cannot_overwrite_the_input_document(
     assert exit_code == 2
     assert input_path.read_bytes() == original
     assert "error: output path must differ from input path" in capsys.readouterr().err
+
+
+def test_output_parent_must_already_exist(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    input_path = tmp_path / "plan.json"
+    output_path = tmp_path / "missing" / "report.json"
+    write_document(input_path, document())
+
+    exit_code = main(["plan", str(input_path), "--output", str(output_path)])
+
+    assert exit_code == 2
+    assert not output_path.exists()
+    assert "error: output directory does not exist" in capsys.readouterr().err
 
 
 def test_version_is_available_without_an_input(capsys: pytest.CaptureFixture[str]) -> None:
